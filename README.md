@@ -1,7 +1,7 @@
 # survcate
 
 [![tests](https://github.com/Decadentry/survcate/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/survcate/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25428999.svg)](https://doi.org/10.5281/zenodo.25428999)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10-3.12](https://img.shields.io/badge/python-3.10--3.12-blue)
 
@@ -187,14 +187,14 @@ python experiments/make_figures.py
 ```
 
 ## How to cite
-Cite the software (version DOI [10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX); see `CITATION.cff`) and the source paper:
+Cite the software (version DOI [10.5281/zenodo.25428999](https://doi.org/10.5281/zenodo.25428999); all versions [10.5281/zenodo.25428998](https://doi.org/10.5281/zenodo.25428998); see `CITATION.cff`) and the source paper:
 Moharrami M, Watson E, Singhal S, Huang SH, Yao C, Hosni A, Quinonez C, Glogauer M. Estimating the
 Individualized Effect of Tooth Extraction before Radiotherapy on Osteoradionecrosis Using Causal
 Machine Learning. *J Dent Res* 2026;105(12):1564-1573. doi:10.1177/00220345261424748.
 Methods: Cui et al. (causal survival forests, JRSS-B 2023, doi:10.1093/jrsssb/qkac001); Yadlowsky
 et al. (RATE, JASA 2024, doi:10.1080/01621459.2024.2393466); Kennedy (DR-learner, EJS 2023,
 doi:10.1214/23-EJS2157). GBSG2: Schumacher et al., J Clin Oncol 1994, doi:10.1200/JCO.1994.12.10.2086.
-A short technical note is in `docs/technical_note.pdf`.
+A short technical note is in `docs/technical_note.pdf` and on Zenodo: [10.5281/zenodo.25429030](https://doi.org/10.5281/zenodo.25429030).
 
 ## Acknowledgements
 Motivated by the study of Moharrami, Glogauer and colleagues (University of Toronto / Princess

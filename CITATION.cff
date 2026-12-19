@@ -4,6 +4,17 @@ title: "survcate: honest evaluation of heterogeneous treatment effects on restri
 version: 1.0.0
 date-released: 2026-12-19
 license: MIT
+doi: "10.5281/zenodo.25428999"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25428999"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25428998"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25429030"
+    description: "Technical note"
 repository-code: "https://github.com/Decadentry/survcate"
 authors:
   - family-names: "Boustani Hezarani"
