@@ -1,0 +1,73 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\captionsetup{font=small}
+\hypersetup{colorlinks=true,linkcolor=TealBlue,citecolor=TealBlue,urlcolor=TealBlue}
+\title{\textbf{survcate}: honest evaluation of heterogeneous treatment effects\\on restricted mean survival time\\[2pt]\large Technical note, software version 1.0.0}
+\author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Causal machine learning is now used to ask which patients benefit from a treatment when the outcome is a rare, censored event. survcate is an open Python library that computes cross-fitted doubly robust scores for a difference in restricted mean survival time (RMST), fits out-of-fold conditional average treatment effect (CATE) models on them and runs the checks that applied papers report: calibration by predicted-effect quartile, the rank-weighted average treatment effect (RATE), a best linear projection (BLP) and a calibration test. A simulator gives the operating characteristics of each check in a chosen design. In 100 synthetic cohorts per scenario with the size and horizon of a recent study of tooth extraction before radiotherapy (2,466 patients, 33\% treated, RMST at 60 months) and about 120 events before the horizon, the ATE interval covered the truth in 93--98\% of studies; with no effect, a RATE interval above zero occurred in 4\% and significant harm in Q1 together with benefit in Q4 in 0\%, but at least one of 20 covariates was a ``significant'' BLP modifier in 68\%. With true heterogeneity the out-of-fold checks had low power (RATE 13--21\%); evaluating priorities on the data used to fit them made the quartile, RATE and calibration checks significant in every study, even with no effect. With earlier events (about 155 before the horizon), RATE detected the two heterogeneous scenarios in 19\% and 41\% of studies, with unchanged null rates. Research and education use only; not a medical device.
+\end{abstract}
+
+\section{Background}
+Moharrami et al.\ estimated the effect of extracting at least one tooth before radiotherapy on osteoradionecrosis (ORN) in 2,466 adults with head and neck cancer (810 extracted, 183 ORN) with a causal survival forest targeting RMST at 60 months \cite{moharrami2026,cui2023,athey2019}. The average effect was $-0.26$ months (95\% CI $-0.68$ to 0.17); out-of-fold calibration gave median RMST differences of $-1.47$ months in the lowest quartile of predicted benefit and $+0.94$ in the highest; the RATE \cite{yadlowsky2024} was 1.10 (95\% CI 0.04 to 2.15); a BLP named ECOG status and periodontal grade as modifiers. Their data are private and no code is public. survcate does not re-analyse or judge their study. It provides an open implementation of this kind of workflow and asks, for designs of this size, how often each heterogeneity signal appears when the truth is known.
+
+\section{Methods}
+\textbf{Scores.} For treatment $W$, covariates $X$, event time $T$ and horizon $\tau$, the target is $\theta(x)=E[\min(T(1),\tau)-\min(T(0),\tau)\mid X=x]$ \cite{royston2013}. \texttt{dr\_rmst\_scores} replaces $\min(T,\tau)$ by the augmented inverse-probability-of-censoring transform \cite{tsiatis2006}
+$Y^*=\Delta\tilde Y/G(\tilde Y^-)+(1-\Delta)Q(\tilde Y)/G(\tilde Y)-\sum_{u}Q(u)\,d\Lambda_C(u)/G(u)$,
+with $\tilde Y=\min(T,C,\tau)$, $\Delta$ the indicator that the event or $\tau$ was observed, $Q(u)=E[\min(T,\tau)\mid T>u,X]$, $G$ the censoring survival, $d\Lambda_C(u)=1-G(u)/G(u^-)$, and with the sum over the grid of all observed times below $\tau$ (plus $\tau$) at which the subject is still at risk of censoring. It is unbiased if either the event or the censoring model is right; the unit tests check this with exponential event and censoring times when one of the two models is wrong. A plain IPCW transform, $\Delta\tilde Y/G(\tilde Y^-)$, is also provided. The AIPW score is $\Gamma=\hat\mu_1-\hat\mu_0+\frac{W}{\hat e}(Y^*-\hat\mu_1)-\frac{1-W}{1-\hat e}(Y^*-\hat\mu_0)$, with logistic propensity (clipped to [0.025, 0.975]) and Cox models with treatment interactions (or random survival forests \cite{polsterl2020}) for event and censoring, all fitted on other folds (5-fold cross-fitting \cite{chernozhukov2018}).
+
+\textbf{CATE and checks.} \texttt{oof\_cate} regresses $\Gamma$ on $X$ (random forest, 200 trees, minimum leaf 50; a DR-learner \cite{kennedy2023}) and predicts each subject only from folds that did not contain it, averaged over repeated 5-fold splits. Checks (``out-of-fold'' is what we call honest here, not grf's honest splitting): mean $\Gamma$ per quartile of the predicted CATE, where harm means a negative RMST difference (shorter event-free time with treatment) and benefit a positive one; RATE as the area under the targeting operator characteristic (AUTOC) with a pairs-bootstrap CI; BLP by OLS of $\Gamma$ on $(1,X)$ with HC3 errors; a DR-score analogue of grf's calibration test (one-sided $p$ for the differential-prediction coefficient).
+
+\textbf{Simulation (ADEMP).} \emph{Aims:} operating characteristics of each check in a cohort of the paper's size. \emph{Data:} $n=2{,}466$; 20 covariates (age, sex, ECOG, periodontal grade, dose, smoking, diabetes and 13 noise variables); confounded treatment (32.7\% treated); Weibull event times (shape 1.2) giving 168--195 events in total and 107--128 before 60 months; censoring by covariate-dependent death and uniform end of follow-up (48--156 months). Treatment log hazard ratio: 0 (no effect); $-0.5$ for all (constant hazard ratio; the RMST effect still varies with baseline risk); $-1.0$ in patients with ECOG $\ge1$ or periodontal grade III--IV and $+0.6$ otherwise (heterogeneous, near-null ATE); $-1.6$/$+0.85$ (stronger). The estimand treats death as independent censoring given $X$. \emph{Methods:} survcate (5-fold cross-fit, 3 repeats of 5-fold out-of-fold CATE) in 100 studies per scenario; one grf causal survival forest (2,000 trees, out-of-bag predictions and scores) in the first 30. An in-sample variant (random forest fitted and evaluated on the same scores) shows optimism. \emph{Performance:} ATE coverage and share of studies with each signal (Monte Carlo SE). These design choices are ours; dose is linear and is not a modifier. A post hoc sensitivity design moved events earlier (Weibull shape 0.7; 190--205 events, 151--164 before 60 months; three scenarios, 100 studies each, no grf).
+
+\textbf{Public data.} GBSG2 \cite{schumacher1994} through the scikit-survival loader: 686 women with node-positive breast cancer, hormonal therapy (246) vs none, recurrence-free survival, RMST at 5 years; covariates age, tumour size, menopausal status, grade, log nodes, log progesterone and oestrogen receptors. Treatment was not randomised in all centres, so this is an illustration only.
+
+\section{Results}
+\begin{table}[h]\centering\small
+\caption{Share of 100 simulated studies with each signal (\%). Oracle: true mean effect in quartiles of the true CATE (months).}\label{tab:sim}
+\begin{tabular}{lcccc}\toprule
+ & No effect & Constant HR & Heterogeneous & Stronger \\\midrule
+True ATE (months) & 0 & 0.70 & 0.11 & $-0.05$ \\
+True CATE SD; oracle Q1 / Q4 & 0; 0 / 0 & 0.54; 0.24 / 1.42 & 1.54; $-1.62$ / 2.09 & 2.16; $-2.60$ / 2.65 \\
+ATE 95\% CI covers truth & 95 & 98 & 95 & 93 \\
+Q1 and Q4 CIs: harm and benefit & 0 & 0 & 0 & 4 \\
+RATE (AUTOC) CI $>0$ & 4 & 10 & 13 & 21 \\
+Calibration test $p<0.05$ & 9 & 9 & 19 & 21 \\
+BLP: $\ge1$ of 20 covariates $p<0.05$ & 68 & 64 & 96 & 100 \\
+In-sample: RATE CI $>0$ & 100 & 100 & 100 & 100 \\
+Correlation, predicted vs true CATE & -- & 0.23 & 0.21 & 0.31 \\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Simulation.} Monte Carlo SEs were 2--5 percentage points; with 0 of 100 the exact one-sided 95\% upper bound is 3.0\%. The ATE was well covered (Table~\ref{tab:sim}). With no effect, the per-covariate BLP false-positive rate was 5.1\%, so with 20 uncorrected tests at least one modifier appeared in 68\% of studies and at least two in 26\%. The calibration test rejected in 9\% (nominal 5\%; MCSE 2.9), which suggests its HC3 errors are slightly anti-conservative here. The 68\% is close to $1-0.95^{20}=64\%$ expected for 20 independent tests; a Holm or Bonferroni correction, or an omnibus test, should be used. Out-of-fold priorities were biased downward under the null (mean Q4 minus Q1 $-0.29$ months, SE 0.15; mean RATE $-0.14$, SE 0.06), which makes RATE conservative. With heterogeneous effects the learner ranked patients poorly (correlation with the truth 0.21--0.31): in the near-null-ATE scenario the oracle quartiles were $-1.62$ and $+2.09$ months but the true effect in the predicted quartiles averaged only $-0.24$ and $+0.58$, and the RATE CI excluded zero in 13\% of studies (21\% with stronger heterogeneity). Evaluating priorities on the data used to fit them gave Q1 $-7.5$ and Q4 $+7.0$ months with no effect at all, and the quartile, RATE and calibration checks were significant in 100\% of studies in every scenario. On the same first 30 studies, survcate and grf did not differ beyond Monte Carlo error (SE about 8--9 points; stronger heterogeneity: RATE CI $>0$ 30\% vs 33\%; Q1 harm and Q4 benefit both significant 10\% vs 17\%); across studies their ATEs correlated 0.96--0.98 and their CATE predictions about 0.76. In the earlier-event design the no-effect rates were unchanged (RATE 4\%, calibration test 9\%, BLP 64\%), and with heterogeneity, which was also larger on the RMST scale (true CATE SD 2.36 and 3.32 months), the RATE CI excluded zero in 19\% and 41\% of studies and the correlation with the true CATE rose to 0.27 and 0.43.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.95\linewidth]{../figures/signals_by_scenario.png}
+\caption{Share of simulated studies (100 per scenario) in which each check reported heterogeneity; bars are 95\% Monte Carlo intervals; dashed line 5\%.}\label{fig:sig}
+\end{figure}
+
+\textbf{GBSG2.} The AIPW ATE was +0.40 years (95\% CI 0.13 to 0.68) with Cox nuisances and +0.46 (0.18 to 0.74) with random survival forests; grf gave +0.44 (SE 0.13). The IPCW transform was unstable (Cox +0.61, $-0.38$ to 1.60; forests +1.24, 0.13 to 2.36): the censoring survival just before 5 years was 0.36 and only 121 women were followed beyond 5 years. Quartile estimates did not increase with predicted benefit (Q1 +0.54, Q4 +0.19 years; RATE $-0.19$, 95\% CI $-0.45$ to 0.07; grf RATE $-0.39$, SE 0.13), a pattern consistent in direction with the downward bias of out-of-fold priorities seen under the null in the simulation, although that bias was smaller there and in a different design, so we draw no conclusion about hormonal-therapy heterogeneity; no BLP coefficient reached $p<0.05$, which at $n=686$ reflects low power rather than evidence of no modification.
+
+\section{Limitations}
+One design family with Cox nuisances close to the data-generating model; misspecified nuisances, competing-risk estimands and nonlinear modifiers (the paper reports a nonlinear dose effect) were not studied. Scores come from a single cross-fit and quartiles were formed once on averaged out-of-fold predictions, whereas the paper averaged scores and predictions over 100 repetitions of 5-fold CV, formed quartiles within each split and reported medians; the grf reference uses one forest with out-of-bag predictions. The RATE CI uses a pairs bootstrap with fixed priorities (grf uses a half-sample bootstrap). Numbers here are not estimates for the ORN cohort.
+
+\section{Usage and related software}
+\texttt{pip install "survcate @ git+https://github.com/Decadentry/survcate@v1.0.0"}; command line \texttt{survcate simulate | analyze | demo}; in Python, \texttt{d = dr\_rmst\_scores(x, w, time, event, tau)}, \texttt{cate = oof\_cate(x, d.gamma)}, \texttt{heterogeneity\_signals(cate, d.gamma, x)}. Python 3.10--3.12, 25 unit tests in continuous integration; one simulated study ($n=2{,}466$) takes about 9 s on one CPU core. To our knowledge EconML and CausalML provide DR-learners and causal forests for uncensored outcomes but not censoring-robust RMST scores; scikit-survival provides the survival models used here. The grf R package \cite{athey2019,cui2023} provides causal survival forests, RATE and BLP; survcate adds an open Python implementation of the same checks around generic learners, the AIPCW transform, a design simulator and the comparison of out-of-fold and in-sample evaluation. Research and education use only; not a medical device.
+
+\section{Availability}
+Code (MIT): \url{https://github.com/Decadentry/survcate}; software DOI \href{https://doi.org/10.5281/zenodo.XXXXXXX}{10.5281/zenodo.XXXXXXX}. All numbers are read from \texttt{results/*.json} in the repository. survcate is independent work, not affiliated with or endorsed by the authors of the source study.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

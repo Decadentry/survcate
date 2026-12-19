@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "survcate"
+version = "1.0.0"
+description = "Honest evaluation of heterogeneous treatment effects on restricted mean survival time (research use only)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Hossein Boustani Hezarani"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0", "scipy>=1.13", "pandas>=2.2.2", "scikit-learn>=1.4.2", "scikit-survival>=0.23"]
+keywords = ["causal machine learning", "heterogeneous treatment effects", "RMST", "survival analysis", "osteoradionecrosis", "dental oncology"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Intended Audience :: Science/Research"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4", "matplotlib>=3.6"]
+
+[project.scripts]
+survcate = "survcate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Decadentry/survcate"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"experiments/*" = ["E501"]

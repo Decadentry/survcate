@@ -1,0 +1,37 @@
+{
+  "Summary": "A technical note for survcate, an open Python package that implements a doubly robust RMST-CATE workflow with out-of-fold evaluation and four heterogeneity checks, plus a design simulator. In a simulation sized like a published observational ORN study, the note reports coverage, false-positive rates and power for each check, an in-sample optimism comparison, a 30-study grf reference comparison, a post hoc earlier-event sensitivity design, and a GBSG2 example.",
+  "Strengths": [
+    "The main practical messages are clearly supported by Table 1: uncorrected multi-covariate BLP yields frequent spurious modifiers, in-sample evaluation is badly optimistic, and out-of-fold checks have low power at about 120 events.",
+    "Monte Carlo uncertainty is reported (SEs, exact zero-count bound, 95% MC intervals in Fig. 1).",
+    "The post hoc sensitivity design is honestly labelled, and its null rates are shown to be stable.",
+    "Reproducibility: all numbers are said to be read from results/*.json in a tagged release."
+  ],
+  "Weaknesses": [
+    "The grf comparison uses only 30 studies. Differences such as 30% vs 33% and 10% vs 17% have SEs around 8-9 pp, so 'similar rates' is not established. A paired, per-study agreement analysis is missing.",
+    "The text cites Fig. 1 for the survcate-grf ATE/CATE correlations, but Fig. 1 shows only survcate signal rates.",
+    "With 100 studies per scenario, the power contrasts (13% vs 21%) are within about 1.5 MC SE of each other. More replicates are needed for the power claims.",
+    "The 68% BLP result is the expected 1-0.95^20 familywise rate. The note does not evaluate or offer a multiplicity correction or omnibus test, which would make the software more useful.",
+    "No learner variation: the low predicted-vs-true correlation (0.21-0.31) may reflect the fixed tuning (200 trees, minimum leaf 50) rather than an intrinsic limit.",
+    "Constant-HR 'signals' are true positives (true CATE SD 0.54), but Fig. 1 does not mark which scenarios have heterogeneity on the RMST scale.",
+    "Usual software-note content is missing: runtime per study, test coverage, dependencies and supported versions, and API documentation. The software DOI is a placeholder (10.5281/zenodo.XXXXXXX)."
+  ],
+  "Originality": 2,
+  "Quality": 2,
+  "Clarity": 3,
+  "Significance": 2,
+  "Questions": [
+    "Can you report per-study agreement between survcate and grf (e.g., a 2x2 table of RATE significance) and extend the comparison to all 100 studies?",
+    "Does survcate provide a multiplicity-adjusted BLP or an omnibus heterogeneity test? If so, what are its null rate and power?",
+    "How sensitive is power to the CATE learner's hyperparameters?",
+    "What is the sign convention for 'harm' and 'benefit' in the quartile check?",
+    "How long does one simulated study take, and what is the test coverage?"
+  ],
+  "Limitations": "The note states the restriction to one design family and correctly specified nuisances. It should also state that the power numbers depend on a single learner configuration and on 100 replicates per scenario. There are no societal-impact concerns.",
+  "Ethical Concerns": false,
+  "Soundness": 2,
+  "Presentation": 3,
+  "Contribution": 2,
+  "Overall": 5,
+  "Confidence": 4,
+  "Decision": "Reject"
+}

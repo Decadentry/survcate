@@ -1,0 +1,78 @@
+{
+  "Summary": "survcate is an open Python library implementing a cross-fitted doubly robust RMST-CATE workflow with out-of-fold heterogeneity checks (quartile calibration, RATE, BLP, calibration test) and a design simulator. In a simulation sized like a published ORN cohort it shows good ATE coverage, near-nominal null rates for RATE and quartile checks, 68% spurious BLP modifiers with 20 uncorrected tests, low out-of-fold power, and strong in-sample optimism. A GBSG2 illustration is included. The reviewers find the note candid and useful, but several claims outrun the evidence, there are cross-reference and terminology errors, and the software description and positioning are thin.",
+  "Strengths": [
+    "The estimand and pipeline are clearly specified, with standard AIPCW/AIPW theory and cross-fitting.",
+    "Practically important, well-supported messages: uncorrected BLP screens give frequent false modifiers, in-sample evaluation is badly optimistic, and out-of-fold checks are underpowered at this event count.",
+    "ADEMP simulation with Monte Carlo SEs, an honestly labelled post hoc sensitivity design, and candid limitations.",
+    "The source study is treated responsibly, and results are reproducible from a tagged release."
+  ],
+  "Weaknesses": [
+    "Double robustness is claimed as 'checked in the unit tests', but no misspecified-nuisance simulation is run. The Cox nuisances are nearly correct for the Weibull PH data.",
+    "The abstract says in-sample evaluation made 'every check significant', but only the in-sample RATE rate is tabulated.",
+    "The grf comparison rests on 30 studies with no paired analysis, so 'similar rates' (30% vs 33%, 10% vs 17%) is not established. Fig. 1 is cited for grf correlations it does not display.",
+    "The GBSG2 grf RATE of -0.39 years (SE 0.13) is attributed to an out-of-fold downward bias that was about -0.14 months in the simulation. This explanation does not fit the magnitude.",
+    "The calibration test rejects 9% under the null without discussion. No multiplicity-corrected BLP or omnibus alternative is evaluated.",
+    "Notation and terminology are inconsistent: a sum with dLambda_C, an undefined time grid, and IPCW vs AIPCW.",
+    "The software content is thin (no API example, runtime, tests or versions), there is no positioning against EconML/causalml, 'honest' clashes with honest-forest terminology, and the Zenodo DOI is a placeholder."
+  ],
+  "Originality": 2,
+  "Quality": 2,
+  "Clarity": 3,
+  "Significance": 2,
+  "Questions": [
+    "What do the double-robustness unit tests check, and can a misspecified-nuisance scenario be added?",
+    "What are the in-sample rates for the calibration test, BLP and quartile check?",
+    "Can the grf comparison be extended or reported as per-study agreement?",
+    "How do you explain the GBSG2 grf RATE of -0.39 (SE 0.13)?",
+    "What does survcate add over EconML/causalml plus scikit-survival?"
+  ],
+  "Limitations": "The note states that it covers one design family with near-correct nuisances, no competing risks, no nonlinear modifiers, and procedural differences from the source study. It should add that the power results depend on a single learner configuration and on 100 replicates per scenario. There are no ethical concerns.",
+  "Ethical Concerns": false,
+  "Soundness": 2,
+  "Presentation": 3,
+  "Contribution": 2,
+  "Overall": 6,
+  "Confidence": 4,
+  "Decision": "Accept",
+  "ensemble_size": 3,
+  "ensemble_scores": [
+    {
+      "Originality": 2,
+      "Quality": 2,
+      "Clarity": 3,
+      "Significance": 2,
+      "Soundness": 2,
+      "Presentation": 3,
+      "Contribution": 2,
+      "Overall": 6,
+      "Confidence": 4
+    },
+    {
+      "Originality": 2,
+      "Quality": 2,
+      "Clarity": 3,
+      "Significance": 2,
+      "Soundness": 2,
+      "Presentation": 3,
+      "Contribution": 2,
+      "Overall": 5,
+      "Confidence": 4
+    },
+    {
+      "Originality": 2,
+      "Quality": 3,
+      "Clarity": 3,
+      "Significance": 2,
+      "Soundness": 3,
+      "Presentation": 3,
+      "Contribution": 2,
+      "Overall": 6,
+      "Confidence": 4
+    }
+  ],
+  "ensemble_decisions": [
+    "Accept",
+    "Reject",
+    "Accept"
+  ]
+}

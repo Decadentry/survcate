@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the original paper below."
+title: "survcate: honest evaluation of heterogeneous treatment effects on restricted mean survival time"
+version: 1.0.0
+date-released: 2026-12-19
+license: MIT
+repository-code: "https://github.com/Decadentry/survcate"
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+keywords:
+  - causal machine learning
+  - heterogeneous treatment effects
+  - restricted mean survival time
+  - survival analysis
+  - osteoradionecrosis
+  - dental oncology
+references:
+  - type: article
+    title: "Estimating the Individualized Effect of Tooth Extraction before Radiotherapy on Osteoradionecrosis Using Causal Machine Learning"
+    authors:
+      - family-names: "Moharrami"
+        given-names: "M"
+      - family-names: "Watson"
+        given-names: "E"
+      - family-names: "Singhal"
+        given-names: "S"
+      - family-names: "Huang"
+        given-names: "SH"
+      - family-names: "Yao"
+        given-names: "C"
+      - family-names: "Hosni"
+        given-names: "A"
+      - family-names: "Quinonez"
+        given-names: "C"
+      - family-names: "Glogauer"
+        given-names: "M"
+    journal: "Journal of Dental Research"
+    year: 2026
+    volume: 105
+    issue: 12
+    start: 1564
+    end: 1573
+    doi: "10.1177/00220345261424748"
+  - type: article
+    title: "Estimating heterogeneous treatment effects with right-censored data via causal survival forests"
+    authors:
+      - family-names: "Cui"
+        given-names: "Y"
+      - name: "et al."
+    journal: "Journal of the Royal Statistical Society Series B"
+    year: 2023
+    doi: "10.1093/jrsssb/qkac001"

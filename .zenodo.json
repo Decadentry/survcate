@@ -1,0 +1,15 @@
+{
+  "title": "survcate: honest evaluation of heterogeneous treatment effects on restricted mean survival time",
+  "upload_type": "software",
+  "description": "Python library and CLI for evaluating heterogeneous treatment effects on restricted mean survival time (RMST): cross-fitted doubly robust (AIPW) scores with an augmented inverse-probability-of-censoring transform, DR-learner CATE estimates with repeated out-of-fold prediction, quartile calibration, rank-weighted average treatment effects (RATE), best linear projection and a calibration test, plus a design simulator. Includes a simulation study in the design of Moharrami et al. (J Dent Res 2026; tooth extraction before radiotherapy and osteoradionecrosis), a cross-check against grf::causal_survival_forest and a public-data demonstration on GBSG2. Independent code, not affiliated with or endorsed by the authors. Research and education use only; not a medical device.",
+  "creators": [
+    {"name": "Boustani Hezarani, Hossein", "affiliation": "Decadentry", "orcid": "0009-0007-8481-0498"}
+  ],
+  "keywords": ["causal machine learning", "heterogeneous treatment effects", "CATE", "restricted mean survival time", "survival analysis", "RATE", "osteoradionecrosis", "dental oncology"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.1177/00220345261424748", "relation": "references", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "10.1093/jrsssb/qkac001", "relation": "references", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "10.1080/01621459.2024.2393466", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}
+  ]
+}

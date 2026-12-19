@@ -1,0 +1,36 @@
+{
+  "Summary": "survcate is an MIT-licensed Python package for estimating heterogeneous RMST effects with doubly robust scores and out-of-fold CATE learners, and for running the heterogeneity checks common in applied causal-ML papers. The note reports their operating characteristics in a simulation sized like a recent tooth-extraction/ORN study, and illustrates the package on GBSG2.",
+  "Strengths": [
+    "The note is concise and well scoped, with an explicit estimand, an explicit ADEMP structure and candid limitations.",
+    "Its message is useful to applied researchers: out-of-fold checks are underpowered at about 120 events, uncorrected BLP screens produce spurious modifiers, and in-sample evaluation is misleading.",
+    "It treats the source study responsibly: no re-analysis claims, clear independence statement, not-a-medical-device disclaimer.",
+    "Table 1 compactly combines the truth (oracle quartiles, CATE SD) with the signal rates."
+  ],
+  "Weaknesses": [
+    "The positioning against related software is thin. Only grf is discussed. There is no comparison with Python causal-inference libraries that already provide DR-learners and RATE-like metrics (e.g., EconML, causalml), or with pseudo-observation RMST approaches. The novelty claim is therefore hard to assess.",
+    "'Honest evaluation' in the title clashes with the established meaning of 'honest' (sample-split) trees in the grf/causal-forest literature. The note means out-of-fold evaluation.",
+    "The abstract is overloaded with numbers. The key takeaways (spurious BLP modifiers, in-sample optimism, low out-of-fold power) are hard to pick out, and which rates are false-positive rates and which are power is not explicit.",
+    "The software description is minimal. Section 5 gives an install line and three CLI verbs, but no Python API example, input/output description, or documentation pointer.",
+    "Terminology is inconsistent: 'augmented inverse-probability-of-censoring transform', 'AIPCW' and 'IPCW transform' are used without a clear distinction. The formula mixes a sum with a differential.",
+    "Fig. 1 duplicates Table 1. The Q1&Q4 bars are nearly invisible at 0, and the two teal shades are hard to tell apart.",
+    "The software DOI is a placeholder (10.5281/zenodo.XXXXXXX)."
+  ],
+  "Originality": 2,
+  "Quality": 3,
+  "Clarity": 3,
+  "Significance": 2,
+  "Questions": [
+    "What does survcate offer beyond existing Python packages (EconML, causalml) combined with scikit-survival?",
+    "Does 'honest' refer to out-of-fold evaluation only, or also to honest splitting in the CATE forest?",
+    "Can you add a short API example showing input data and output objects?",
+    "Is the plain IPCW transform exposed to users?"
+  ],
+  "Limitations": "Adequately stated for the simulation. The positioning limitation (the related-software comparison) is not acknowledged. There are no ethical issues; the medical disclaimer is appropriate.",
+  "Ethical Concerns": false,
+  "Soundness": 3,
+  "Presentation": 3,
+  "Contribution": 2,
+  "Overall": 6,
+  "Confidence": 4,
+  "Decision": "Accept"
+}

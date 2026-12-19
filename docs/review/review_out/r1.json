@@ -1,0 +1,38 @@
+{
+  "Summary": "The note presents survcate, a Python library that builds cross-fitted AIPCW/AIPW doubly robust scores for an RMST difference, fits out-of-fold DR-learner CATE models, and runs four heterogeneity checks: quartile calibration, RATE/AUTOC, BLP and a calibration test. A simulator mimicking a published 2,466-patient tooth-extraction/ORN study estimates the operating characteristics of these checks. The checks have good ATE coverage, near-nominal null rates for RATE and the quartile harm/benefit check, a 68% familywise false-positive rate for an uncorrected 20-covariate BLP, low power for the out-of-fold checks, and severe optimism when evaluation is in-sample. A GBSG2 illustration is included.",
+  "Strengths": [
+    "The estimand is clearly defined (RMST difference at a fixed horizon), and the score construction follows established AIPCW/AIPW theory with cross-fitting.",
+    "Out-of-fold vs in-sample evaluation is compared directly. This shows a practically important optimism (in-sample RATE significant in 100% of null studies).",
+    "ADEMP-structured simulation with Monte Carlo SEs and an exact bound for zero counts.",
+    "There is a reference comparison against grf causal survival forests (ATE correlation 0.96-0.98).",
+    "Limitations are candid, including the differences from the source study's procedure."
+  ],
+  "Weaknesses": [
+    "The double-robustness claim is asserted as 'checked in the unit tests'. Unit tests cannot establish unbiasedness, and the simulation never misspecifies the event or censoring model, so the main reason to use AIPCW is not exercised.",
+    "The augmentation term in the transform mixes a sum over u with dLambda_C(u). The time grid and discretisation are not specified.",
+    "The calibration test rejects 9% under the null (nominal 5%). This possible anti-conservativeness is reported but not discussed or explained.",
+    "The RATE pairs bootstrap with fixed priorities ignores the estimation uncertainty in the priorities. Its validity is only indirectly supported, via an observed downward bias under one null design.",
+    "In GBSG2 the grf RATE is -0.39 years (SE 0.13), about 3 SE below zero. Attributing this to the out-of-fold downward bias is not supported, because the simulated bias was about -0.14 months.",
+    "An 'IPCW transform' appears in the GBSG2 results but is not defined in Methods.",
+    "The abstract's claim that in-sample evaluation 'made every check significant' is only tabulated for RATE. In-sample rates for the calibration test and BLP are not reported."
+  ],
+  "Originality": 2,
+  "Quality": 2,
+  "Clarity": 3,
+  "Significance": 2,
+  "Questions": [
+    "What exactly do the unit tests check for double robustness (design, n, number of replicates, tolerance)?",
+    "On what time grid is the augmentation term computed, and how sensitive are the results to it?",
+    "Why does the calibration test reject at 9% under the null? Is this Monte Carlo noise or a property of the DR-score analogue?",
+    "How do you reconcile the GBSG2 grf RATE of -0.39 (SE 0.13) with a simulated out-of-fold bias of -0.14 months?",
+    "Is the plain IPCW transform a user-facing option, and if so, why is it not described?"
+  ],
+  "Limitations": "The note acknowledges the single design family, correctly specified Cox nuisances, no competing risks, and procedural differences from the source study. It does not discuss the risk that operating characteristics from one tuned design will be taken as general guidance. There are no societal-impact concerns beyond the stated not-a-medical-device disclaimer.",
+  "Ethical Concerns": false,
+  "Soundness": 2,
+  "Presentation": 3,
+  "Contribution": 2,
+  "Overall": 6,
+  "Confidence": 4,
+  "Decision": "Accept"
+}
